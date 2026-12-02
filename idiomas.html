@@ -1,0 +1,500 @@
+<!doctype html>
+<!-- Página "Outros idiomas" (Mental dos Idiomas). Aberta em nova aba pelo convite
+     que fica depois das perguntas da LP de francês (celular e computador).
+     Os links dos checkouts ficam todos em CHECKOUT, logo abaixo, no <script>.
+     Link vazio = o botão vira "Em breve" sozinho (ex.: o combo com alemão). -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mental dos Idiomas · Espanhol, Inglês, Italiano e Alemão em mapas mentais</title>
+<meta name="description" content="Espanhol, inglês, italiano e alemão do A1 ao C2 em mapas mentais, com exercícios, áudios e vídeos. Leve 1, 2, 3 ou 4 idiomas.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12305E">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="preload" href="fonts/poppins-900.woff2" as="font" type="font/woff2" crossorigin>
+<script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subid async defer></script>
+<style>
+@font-face{font-family:'Inter';font-weight:400 700;font-display:swap;src:url(fonts/inter-400.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:800;font-display:swap;src:url(fonts/poppins-800.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:900;font-display:swap;src:url(fonts/poppins-900.woff2) format('woff2')}
+:root{
+  --navy:#12305E; --navy-2:#0C2347; --ouro:#F5C542;
+  --verde:#15803D; --verde-luz:#E7F6EC; --verm:#D0253A;
+  --tinta:#0B0F18; --corpo:#3C4654; --fraco:#5E6A7D; --linha:#E3E9F1;
+  --fundo:#F0F3F8; --papel:#FFFFFF;
+  --es:#AA151B; --en:#012169; --it:#008C45; --de:#3A3A3A;
+  --display:'Poppins','Segoe UI',system-ui,sans-serif;
+  --texto:'Inter','Segoe UI',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--fundo);color:var(--corpo);font:15px/1.6 var(--texto);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+img{max-width:100%;display:block}
+a{color:inherit}
+[hidden]{display:none!important}
+.pag{max-width:1040px;margin:0 auto;background:var(--papel);min-height:100vh;box-shadow:0 0 40px rgba(10,16,34,.06)}
+.faixa{display:flex;height:6px}.faixa i{flex:1}
+.faixa i:nth-child(1){background:var(--es)}.faixa i:nth-child(2){background:var(--en)}.faixa i:nth-child(3){background:var(--it)}.faixa i:nth-child(4){background:#FFCE00}
+section{padding:34px 18px}
+.rot{font:800 11px var(--display);letter-spacing:2.2px;text-transform:uppercase;color:var(--verm);text-align:center;margin:0 0 8px}
+h1,h2,h3{font-family:var(--display);color:var(--tinta);margin:0}
+h2{font-weight:900;font-size:23px;line-height:1.2;text-align:center;margin-bottom:6px}
+.sub{text-align:center;color:var(--fraco);margin:0 auto 22px;max-width:560px}
+
+/* topo */
+.hero{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;text-align:center;padding:30px 18px 34px}
+.marca{font:800 11px var(--display);letter-spacing:2.4px;color:var(--ouro);margin:0 0 14px}
+.hero h1{color:#fff;font-weight:900;font-size:27px;line-height:1.18;max-width:640px;margin:0 auto 12px}
+.hero h1 em{font-style:normal;color:var(--ouro)}
+.hero p{color:#D9E3F3;max-width:560px;margin:0 auto 18px}
+.bands{display:flex;justify-content:center;gap:10px;margin:0 0 20px}
+.bands span{display:flex;flex-direction:column;align-items:center;gap:5px;font:700 11px var(--texto);color:#E7EEF9}
+.flag{width:46px;height:31px;border-radius:5px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:12px 18px;border:0;border-radius:12px;
+  font:800 16px var(--display);text-decoration:none;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.btn:active{transform:translateY(1px)}
+.btn--ouro{background:var(--ouro);color:var(--navy);box-shadow:0 4px 0 #C99A16}
+.btn--verde{background:var(--verde);color:#fff;box-shadow:0 4px 0 #0F5E2C}
+.btn--claro{background:#fff;color:var(--navy);border:2px solid var(--navy);box-shadow:0 3px 0 #C8D3E6}
+.btn[aria-disabled=true]{background:#E6EAF0;color:#7A8597;box-shadow:none;border:0;cursor:default;pointer-events:none}
+.hero .btn{max-width:360px;margin:0 auto}
+
+/* o que vem */
+.vem{background:var(--papel)}
+.vem ul{list-style:none;margin:0 auto;padding:0;display:grid;gap:10px;max-width:760px}
+.vem li{display:flex;gap:12px;align-items:flex-start;background:#F7F9FD;border:1px solid var(--linha);border-radius:12px;padding:12px 14px}
+.vem li svg{flex:none;margin-top:2px}
+.vem li b{display:block;color:var(--tinta);font-size:15px}
+.vem li span{font-size:13.5px;color:var(--fraco)}
+
+/* combos */
+.combos{background:var(--fundo)}
+.grade-c{display:grid;gap:16px;max-width:900px;margin:0 auto}
+.combo{position:relative;background:#fff;border:1px solid var(--linha);border-radius:16px;padding:20px 18px 18px;box-shadow:0 1px 2px rgba(10,16,34,.05),0 10px 30px rgba(10,16,34,.06)}
+.combo--top{border:2px solid var(--verde)}
+.selo{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--verde);color:#fff;font:800 11px var(--display);letter-spacing:1.4px;text-transform:uppercase;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.combo h3{font-weight:900;font-size:20px;text-align:center;margin:4px 0 8px}
+.combo .fl{display:flex;justify-content:center;gap:8px;margin-bottom:10px}
+.combo .fl .flag{width:38px;height:26px;box-shadow:0 0 0 1px #D9DFE8}
+.combo ul{list-style:none;padding:0;margin:0 0 14px;font-size:14px}
+.combo li{padding:5px 0 5px 24px;position:relative;border-bottom:1px dashed var(--linha)}
+.combo li:last-child{border-bottom:0}
+.combo li:before{content:"";position:absolute;left:3px;top:11px;width:11px;height:6px;border-left:2.5px solid var(--verde);border-bottom:2.5px solid var(--verde);transform:rotate(-45deg)}
+.preco{text-align:center;margin:0 0 12px}
+.preco s{color:var(--fraco);font-size:14px}
+.preco b{display:block;font:900 34px/1.1 var(--display);color:var(--tinta)}
+.preco small{display:inline-block;margin-top:6px;background:var(--verde-luz);color:var(--verde);font-weight:700;font-size:12.5px;padding:3px 10px;border-radius:999px}
+.unico{text-align:center;font-size:12px;color:var(--fraco);margin:9px 0 0}
+/* escolher a dupla */
+.dica-d{text-align:center;font-size:13px;color:var(--fraco);margin:0 0 8px}
+.duplas{display:grid;gap:8px;margin:0 0 14px}
+.dp{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--linha);border-radius:12px;cursor:pointer;background:#fff;transition:border-color .15s,background .15s}
+.dp input{position:absolute;opacity:0;pointer-events:none}
+.dp b{flex:1;font-size:14.5px;color:var(--tinta)}
+.dp:after{content:"";width:18px;height:18px;border-radius:50%;border:2px solid #C3CCDA;flex:none;box-sizing:border-box}
+.dp:has(input:checked){border-color:var(--verde);background:var(--verde-luz)}
+.dp:has(input:checked):after{border:5px solid var(--verde)}
+.dp:has(input:focus-visible){outline:2px solid var(--navy);outline-offset:2px}
+.dp-fl{display:flex;gap:4px}.dp-fl .flag{width:26px;height:18px;box-shadow:0 0 0 1px #D9DFE8;border-radius:3px}
+.dp-breve{display:flex;align-items:center;gap:8px;margin:2px 0 0;font-size:12.5px;color:var(--fraco)}
+.dp-breve .flag{width:22px;height:15px;border-radius:2px}
+.porid{display:block;font-size:13px;color:var(--fraco);margin-top:2px}
+/* quanto vale cada idioma (preços reais do francês com todos os extras) */
+.valor{list-style:none;margin:0 0 12px;padding:10px 12px;background:#F7F9FD;border:1px solid var(--linha);border-radius:12px;font-size:13px}
+.valor li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed var(--linha)}
+.valor li span:last-child{white-space:nowrap;color:var(--fraco)}
+.valor li em{font-style:normal;color:var(--verde);font-weight:700}
+.valor li.tot{border-bottom:0;padding-top:7px;font-weight:800;color:var(--tinta)}
+.valor li.tot span:last-child{color:var(--tinta);text-decoration:line-through;text-decoration-color:var(--verm)}
+.lang .hoje{display:block;font:700 11px var(--display);letter-spacing:1.4px;text-transform:uppercase;color:var(--verde);margin-bottom:2px}
+
+/* 1 idioma */
+.solo{background:var(--papel)}
+.grade-s{display:grid;gap:16px;max-width:1000px;margin:0 auto}
+.lang{display:flex;flex-direction:column;border:1px solid var(--linha);border-radius:16px;overflow:hidden;background:#fff}
+.lang .cab{display:flex;align-items:center;gap:12px;padding:14px 16px;color:#fff}
+.lang .cab .flag{width:40px;height:27px;flex:none}
+.lang .cab h3{color:#fff;font-weight:900;font-size:20px;line-height:1.1}
+.lang .cab p{margin:2px 0 0;font-size:12.5px;opacity:.9}
+.lang--es .cab{background:var(--es)}.lang--en .cab{background:var(--en)}.lang--it .cab{background:var(--it)}
+.lang .foto{background:#F4F1EA;padding:10px;border-bottom:1px solid var(--linha)}
+.lang .foto img{border-radius:8px;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.lang .corpo{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.lang .corpo p{margin:0 0 12px;font-size:14px}
+.lang .preco{margin-top:auto}
+.lang .preco b{font-size:28px}
+.breve{display:flex;align-items:center;gap:14px;max-width:1000px;margin:16px auto 0;padding:14px 16px;border:1px dashed #B9C3D3;border-radius:14px;background:#FAFBFD}
+.breve .flag{width:40px;height:27px;flex:none}
+.breve b{display:block;color:var(--tinta)}
+.breve span{font-size:13.5px;color:var(--fraco)}
+.breve a{margin-left:auto;flex:none;font:700 13px var(--texto);color:var(--verde);text-decoration:none;border:1.5px solid var(--verde);border-radius:999px;padding:8px 12px;white-space:nowrap}
+
+/* garantia + perguntas */
+.gar{background:var(--verde-luz);text-align:center}
+.gar p{max-width:560px;margin:0 auto;color:var(--corpo)}
+.gar b{color:var(--verde)}
+.faq{max-width:720px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--linha)}
+.faq summary{cursor:pointer;list-style:none;padding:15px 28px 15px 0;font-weight:700;color:var(--tinta);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";position:absolute;right:4px;top:12px;font:800 20px var(--display);color:var(--fraco)}
+.faq details[open] summary:after{content:"–"}
+.faq details p{margin:0 0 15px;font-size:14.5px}
+footer{background:var(--navy);color:#C9D5EA;text-align:center;padding:26px 18px 30px;font-size:13px}
+footer a.zap{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#073B1B;font-weight:700;text-decoration:none;border-radius:999px;padding:10px 16px;margin-bottom:14px}
+footer p{margin:4px 0}
+
+
+/* ===== página curta (15/11): resumo em 4 blocos, montador de 1 a 4 idiomas, amostra em slider ===== */
+.hero{padding:26px 18px 28px}
+.hero h1{font-size:25px}
+.hero p{margin-bottom:16px}
+.vem{padding:26px 18px}
+.vem h2{font-size:20px;margin-bottom:14px}
+.vem-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:760px;margin:0 auto}
+.vc{background:#F3F6FC;border:1px solid var(--linha);border-radius:14px;padding:12px 12px 11px}
+.vc b{display:block;font:900 24px/1.05 var(--display);color:var(--navy)}
+.vc span{display:block;font-size:12.5px;line-height:1.35;color:var(--corpo);margin-top:3px}
+.monte{background:radial-gradient(120% 70% at 50% 0%,#1D4C93 0%,var(--navy) 45%,var(--navy-2) 100%)}
+.monte h2{color:#fff}.monte .sub{color:#C9D6EC;margin-bottom:18px}
+.rot--luz{display:table;margin:0 auto 10px;background:var(--ouro);color:var(--navy);padding:5px 12px;border-radius:999px}
+.caixa{background:#fff;border-radius:18px;padding:16px 14px 16px;max-width:520px;margin:0 auto;box-shadow:0 0 0 3px #22C55E,0 18px 40px -10px rgba(0,0,0,.55)}
+.qtd{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:8px 0 14px}
+.qtd button{position:relative;display:flex;flex-direction:column;align-items:center;gap:0;padding:10px 2px 9px;border:1.5px solid var(--linha);border-radius:12px;background:#fff;cursor:pointer;font-family:var(--texto);color:var(--tinta)}
+.qtd b{font:900 24px/1 var(--display)}
+.qtd small{font-size:11px;color:var(--fraco)}
+.qtd span{font:800 12px var(--display);margin-top:5px;color:var(--navy);white-space:nowrap}
+.qtd i{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--verde);color:#fff;font:800 8.5px var(--display);letter-spacing:.6px;text-transform:uppercase;padding:2px 6px;border-radius:99px;white-space:nowrap;font-style:normal}
+.qtd button[aria-checked=true]{border-color:var(--verde);background:var(--verde-luz);box-shadow:0 0 0 1.5px var(--verde)}
+.qtd button[aria-checked=true] span{color:var(--verde)}
+.passo{text-align:center;font-size:13px;font-weight:700;color:var(--tinta);margin:0 0 8px}
+.lings{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+.lg{position:relative;display:flex;align-items:center;gap:9px;padding:10px 10px;border:1.5px solid var(--linha);border-radius:12px;background:#fff;cursor:pointer;font-family:var(--texto);text-align:left;opacity:.55;transition:opacity .15s,border-color .15s,background .15s}
+.lg .flag{width:30px;height:20px;flex:none;border-radius:3px;box-shadow:0 0 0 1px #D9DFE8}
+.lg b{font-size:14px;color:var(--tinta)}
+.lg:after{content:"";position:absolute;right:9px;top:50%;margin-top:-9px;width:18px;height:18px;border-radius:5px;border:2px solid #C3CCDA;box-sizing:border-box}
+.lg[aria-pressed=true]{opacity:1;border-color:var(--verde);background:var(--verde-luz)}
+.lg[aria-pressed=true]:after{background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4L18 8' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--verde)}
+.qtd button:focus-visible,.lg:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.resumo{border-top:1px dashed var(--linha);padding-top:12px}
+.itens{text-align:center;font-size:13px;color:var(--corpo);margin:0 0 8px}
+.itens b{color:var(--tinta)}
+.resumo .preco small:empty{display:none}
+.amostra{background:linear-gradient(180deg,#E3ECFA 0%,#F3F6FB 100%);padding:28px 18px}
+.amostra h2{font-size:20px;margin-bottom:12px}
+.trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  padding:4px 18px 12px;margin:0 -18px;scroll-padding:0 18px}
+.trilho::-webkit-scrollbar{display:none}
+.am{flex:0 0 78%;scroll-snap-align:center;margin:0;background:#fff;border-radius:14px;padding:8px;box-shadow:0 12px 26px -14px rgba(18,48,94,.45)}
+.am img{border-radius:9px;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.am figcaption{display:flex;align-items:center;gap:8px;padding:8px 4px 2px;font:800 14px var(--display);color:var(--tinta)}
+.am .flag{width:26px;height:17px;border-radius:3px;box-shadow:0 0 0 1px #D9DFE8}
+.pontos{display:flex;justify-content:center;gap:7px;margin-top:2px}
+.pontos i{width:8px;height:8px;border-radius:99px;background:#B9C6DA;transition:width .2s,background .2s}
+.pontos i.on{width:22px;background:var(--navy)}
+
+/* ===== só formato celular (15/11): coluna de celular também no computador ===== */
+body{background:#D9E0EB}
+.pag{max-width:480px}
+.rec{list-style:none;margin:0;padding:0;border:1px solid var(--linha);border-radius:16px;overflow:hidden;background:#fff}
+.rec li{display:flex;gap:10px;align-items:flex-start;padding:12px 12px;border-bottom:1px solid var(--linha)}
+.rec .ic{flex:none;width:34px;height:34px;border-radius:10px;background:#EEF3FB;display:grid;place-items:center;font-size:18px}
+.rec div{flex:1;min-width:0}
+.rec b{display:block;color:var(--tinta);font-size:14.5px;line-height:1.3}
+.rec div span{display:block;font-size:12.5px;line-height:1.4;color:var(--fraco);margin-top:2px}
+.rec em{flex:none;font-style:normal;font-weight:700;font-size:13px;color:var(--fraco);white-space:nowrap;margin-top:1px}
+.rec em.inc{color:var(--verde);background:var(--verde-luz);padding:2px 8px;border-radius:999px;font-size:12px}
+.rec li.tot{background:#F7F9FD;border-bottom:0;align-items:center}
+.rec li.tot b{font-size:14px}
+.rec li.tot em{color:var(--tinta);font-size:15px;text-decoration:line-through;text-decoration-color:var(--verm)}
+.eco{margin-top:14px;background:var(--verde-luz);border:1.5px solid #BFE5CB;border-radius:16px;padding:12px 12px 6px}
+.eco-t{margin:0 0 6px;text-align:center;font:800 13px var(--display);letter-spacing:1px;text-transform:uppercase;color:var(--verde)}
+.eco-l{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:10px;padding:7px 2px;border-top:1px dashed #BFE5CB}
+.eco-l span{font-weight:700;color:var(--tinta);font-size:14px}
+.eco-l b{font:900 16px var(--display);color:var(--tinta)}
+.eco-l i{grid-column:1/-1;font-style:normal;font-size:12.5px;color:var(--verde);font-weight:700}
+.eco-top span:after{content:" · melhor preço";color:var(--verde);font-size:12px}
+.troca{margin:-4px 0 12px;padding:10px 12px;background:#FFF8E1;border:1px solid #F3D67A;border-radius:12px;font-size:13px;line-height:1.4;color:var(--tinta);text-align:center}
+.troca button{display:block;width:100%;margin-top:8px;padding:9px 10px;border:0;border-radius:10px;background:var(--navy);color:#fff;font:800 13.5px var(--display);cursor:pointer}
+.sl{flex:0 0 90%;scroll-snap-align:center;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 14px 30px -14px rgba(18,48,94,.5);display:flex;flex-direction:column}
+.sl-cab{display:flex;align-items:center;gap:10px;padding:11px 14px;color:#fff}
+.sl-cab .flag{width:36px;height:24px;flex:none}
+.sl-cab h3{color:#fff;font-weight:900;font-size:18px;line-height:1.1}
+.sl-cab p{margin:1px 0 0;font-size:12px;opacity:.92}
+.sl--es .sl-cab{background:var(--es)}.sl--en .sl-cab{background:var(--en)}.sl--it .sl-cab{background:var(--it)}
+.sl--de .sl-cab{background:linear-gradient(90deg,#141414,#3A3A3A)}.sl--de .sl-cab h3{color:#FFCE00}
+.sl-img{position:relative;display:block;width:100%;padding:8px;border:0;background:#F4F1EA;cursor:zoom-in}
+.sl-img img{width:100%;height:auto;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.sl-img span{position:absolute;right:14px;bottom:14px;background:rgba(11,15,24,.78);color:#fff;font:700 11.5px var(--texto);padding:5px 9px;border-radius:999px}
+.sl-corpo{padding:12px 14px 14px}
+.sl-corpo p{margin:0 0 10px;font-size:13.5px;line-height:1.45}
+.sl-corpo p.sl-tit{font-weight:700;color:var(--tinta);font-size:14.5px}
+.sl-tit b{display:inline-block;background:var(--navy);color:#fff;font:800 11px var(--display);padding:2px 7px;border-radius:6px;margin-right:4px;vertical-align:1px}
+.sl-partes{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:5px}
+.sl-partes li{font-size:11.5px;font-weight:700;color:var(--navy);background:#EEF3FB;border:1px solid #D6E1F3;padding:3px 8px;border-radius:999px}
+.nav-sl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px}
+.nav-sl button{width:38px;height:38px;border-radius:50%;border:0;background:var(--navy);color:#fff;font:700 22px/1 var(--display);cursor:pointer;padding:0 0 3px}
+.nav-sl .pontos{margin:0}
+.zoom{position:fixed;inset:0;z-index:50;background:rgba(8,12,22,.94);display:flex;flex-direction:column}
+.zoom-x{align-self:flex-end;margin:10px 10px 0;border:0;border-radius:999px;background:#fff;color:var(--tinta);font:800 14px var(--display);padding:9px 14px;cursor:pointer}
+.zoom-d{color:#C9D5EA;text-align:center;font-size:12.5px;margin:6px 0}
+.zoom-a{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+.zoom-a img{width:1100px;max-width:none;height:auto}
+.qtd i.mv{background:var(--verm)}
+</style>
+</head>
+<body>
+<!-- bandeiras desenhadas aqui uma vez só e reaproveitadas (emoji muda de celular para celular) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="f-es" viewBox="0 0 3 2"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></symbol>
+  <symbol id="f-en" viewBox="0 0 19 10"><rect width="19" height="10" fill="#B22234"/><g fill="#fff"><rect y="0.77" width="19" height=".77"/><rect y="2.31" width="19" height=".77"/><rect y="3.85" width="19" height=".77"/><rect y="5.38" width="19" height=".77"/><rect y="6.92" width="19" height=".77"/><rect y="8.46" width="19" height=".77"/></g><rect width="7.6" height="5.38" fill="#3C3B6E"/></symbol>
+  <symbol id="f-it" viewBox="0 0 3 2"><rect width="1" height="2" fill="#008C45"/><rect x="1" width="1" height="2" fill="#F4F5F0"/><rect x="2" width="1" height="2" fill="#CD212A"/></symbol>
+  <symbol id="f-de" viewBox="0 0 5 3"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></symbol>
+  <symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E7F6EC"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#15803D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="pag">
+  <div class="faixa"><i></i><i></i><i></i><i></i></div>
+
+  <header class="hero">
+    <p class="marca">MENTAL DOS IDIOMAS</p>
+    <h1>Gostou dos mapas? Aprenda <em>outro idioma</em> do mesmo jeito</h1>
+    <p>Do zero ao avançado (A1 ao C2), no formato que você já conhece.</p>
+    <div class="bands">
+      <span><svg class="flag"><use href="#f-es"/></svg>Espanhol</span>
+      <span><svg class="flag"><use href="#f-en"/></svg>Inglês</span>
+      <span><svg class="flag"><use href="#f-it"/></svg>Italiano</span>
+      <span><svg class="flag"><use href="#f-de"/></svg>Alemão</span>
+    </div>
+    <a class="btn btn--ouro" href="#monte" data-cta="idiomas-hero">Montar meu pacote</a>
+  </header>
+
+  <section class="vem">
+    <h2>Em cada idioma você recebe</h2>
+    <p class="sub">Tudo do A1 (do zero) ao C2 (avançado), em PDF, áudio e vídeo.</p>
+    <ul class="rec">
+      <li><span class="ic">🧠</span><div><b>300 a 350 mapas mentais</b><span>12 a 14 volumes em PDF. Cada mapa explica um assunto em uma página: o que é, vocabulário, exemplos, cuidados, dica e mini exercício.</span></div><em class="inc">✓ Incluso</em></li>
+      <li><span class="ic">🎁</span><div><b>6 materiais extras</b><span>Frases prontas, verbos, gírias e receitas típicas do país.</span></div><em class="inc">✓ Incluso</em></li>
+      <li><span class="ic">✍️</span><div><b>300 exercícios com gabarito</b><span>Para treinar cada nível e conferir sozinho as respostas.</span></div><em class="inc">✓ Incluso</em></li>
+      <li><span class="ic">🎧</span><div><b>24 aulas em áudio</b><span>Para ouvir a pronúncia no ônibus, na academia ou em casa.</span></div><em class="inc">✓ Incluso</em></li>
+      <li><span class="ic">▶️</span><div><b>24 aulas em vídeo</b><span>As mesmas aulas com imagem, para assistir no celular.</span></div><em class="inc">✓ Incluso</em></li>
+      <li class="tot"><div><b>Tudo isso vem junto, sem pagar nada a mais.</b><span>Se fosse vendido em partes, cada idioma custaria R$ 92,71.</span></div></li>
+    </ul>
+    <div class="eco">
+      <p class="eco-t">Quanto você economiza</p>
+      <div class="eco-l"><span>1 idioma</span><b>R$ 47,90</b><i>economiza R$ 44,81</i></div>
+      <div class="eco-l"><span>2 idiomas</span><b>R$ 89,90</b><i>economiza R$ 95,52</i></div>
+      <div class="eco-l"><span>3 idiomas</span><b>R$ 119,90</b><i>economiza R$ 158,23</i></div>
+      <div class="eco-l eco-top"><span>4 idiomas</span><b>R$ 149,90</b><i>economiza R$ 220,94</i></div>
+    </div>
+  </section>
+
+  <section class="monte" id="monte">
+    <p class="rot rot--luz">Novidade · monte seu pacote</p>
+    <h2>Quantos idiomas você quer?</h2>
+    <p class="sub">Quanto mais idiomas, menor o preço de cada um.</p>
+    <div class="caixa">
+      <div class="qtd" role="radiogroup" aria-label="Quantos idiomas">
+        <button type="button" role="radio" data-n="4" aria-checked="true"><i>Melhor preço</i><b>4</b><small>idiomas</small><span>R$ 149,90</span></button>
+        <button type="button" role="radio" data-n="3" aria-checked="false"><i class="mv">Mais vendido</i><b>3</b><small>idiomas</small><span>R$ 119,90</span></button>
+        <button type="button" role="radio" data-n="2" aria-checked="false"><b>2</b><small>idiomas</small><span>R$ 89,90</span></button>
+        <button type="button" role="radio" data-n="1" aria-checked="false"><b>1</b><small>idioma</small><span>R$ 47,90</span></button>
+      </div>
+      <p class="passo" id="passo">Toque nas bandeiras para escolher:</p>
+      <div class="lings">
+        <button type="button" class="lg" data-l="es" aria-pressed="true"><svg class="flag"><use href="#f-es"/></svg><b>Espanhol</b></button>
+        <button type="button" class="lg" data-l="en" aria-pressed="true"><svg class="flag"><use href="#f-en"/></svg><b>Inglês</b></button>
+        <button type="button" class="lg" data-l="it" aria-pressed="true"><svg class="flag"><use href="#f-it"/></svg><b>Italiano</b></button>
+        <button type="button" class="lg" data-l="de" aria-pressed="true"><svg class="flag"><use href="#f-de"/></svg><b>Alemão</b></button>
+      </div>
+      <p class="troca" id="troca" hidden></p>
+      <div class="resumo">
+        <p class="itens" id="itens"></p>
+        <div class="preco"><s id="m-de"></s><b id="m-pr"></b><span class="porid" id="m-por"></span><small id="m-eco"></small></div>
+        <a class="btn btn--verde" id="btn-monte" data-ck="esenitde" data-cta="idiomas-esenitde" href="#" target="_blank" rel="noopener">Quero os 4 idiomas</a>
+        <p class="unico">Pagamento único · acesso para sempre · chega no seu e-mail</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="amostra">
+    <h2>Veja um mapa de cada idioma</h2>
+    <p class="sub">Página inteira, do jeito que chega para você. Arraste para o lado.</p>
+    <div class="trilho" id="trilho">
+      <article class="sl sl--es">
+        <div class="sl-cab"><svg class="flag"><use href="#f-es"/></svg><div><h3>Espanhol</h3><p>350 mapas · 14 volumes</p></div></div>
+        <button type="button" class="sl-img" data-zoom="img/idiomas/pagina-es.webp" aria-label="Ampliar o mapa de espanhol"><img src="img/idiomas/pagina-es-p.webp" alt="Mapa mental de espanhol, nível A1: saudações e despedidas" width="800" height="600" loading="lazy" decoding="async"><span>🔍 Toque para ampliar</span></button>
+        <div class="sl-corpo">
+          <p class="sl-tit"><b>A1</b> Saudações e despedidas</p>
+          <p>Para viajar, trabalhar ou conversar com quem fala espanhol, com dicas da Espanha e da América Latina.</p>
+          <ul class="sl-partes"><li>O que é</li><li>Vocabulário</li><li>Exemplos</li><li>Cuidado!</li><li>Dica</li><li>Mini exercício</li></ul>
+        </div>
+      </article>
+      <article class="sl sl--en">
+        <div class="sl-cab"><svg class="flag"><use href="#f-en"/></svg><div><h3>Inglês</h3><p>350 mapas · 14 volumes</p></div></div>
+        <button type="button" class="sl-img" data-zoom="img/idiomas/pagina-en.webp" aria-label="Ampliar o mapa de inglês"><img src="img/idiomas/pagina-en-p.webp" alt="Mapa mental de inglês, nível A1: cumprimentos e despedidas" width="800" height="600" loading="lazy" decoding="async"><span>🔍 Toque para ampliar</span></button>
+        <div class="sl-corpo">
+          <p class="sl-tit"><b>A1</b> Cumprimentos e despedidas</p>
+          <p>O idioma que abre portas no trabalho e nas viagens, com a pronúncia escrita do jeito que se lê.</p>
+          <ul class="sl-partes"><li>O que é</li><li>Vocabulário</li><li>Exemplos</li><li>Cuidado!</li><li>Dica</li><li>Mini exercício</li></ul>
+        </div>
+      </article>
+      <article class="sl sl--it">
+        <div class="sl-cab"><svg class="flag"><use href="#f-it"/></svg><div><h3>Italiano</h3><p>300 mapas · 12 volumes</p></div></div>
+        <button type="button" class="sl-img" data-zoom="img/idiomas/pagina-it.webp" aria-label="Ampliar o mapa de italiano"><img src="img/idiomas/pagina-it-p.webp" alt="Mapa mental de italiano, nível A1: saudações" width="800" height="600" loading="lazy" decoding="async"><span>🔍 Toque para ampliar</span></button>
+        <div class="sl-corpo">
+          <p class="sl-tit"><b>A1</b> Saudações</p>
+          <p>Para a cidadania, a viagem dos sonhos ou as raízes da família, com o italiano que se fala hoje.</p>
+          <ul class="sl-partes"><li>O que é</li><li>Vocabulário</li><li>Exemplos</li><li>Cuidado!</li><li>Dica</li><li>Mini exercício</li></ul>
+        </div>
+      </article>
+      <article class="sl sl--de">
+        <div class="sl-cab"><svg class="flag"><use href="#f-de"/></svg><div><h3>Alemão</h3><p>300 mapas · 12 volumes</p></div></div>
+        <button type="button" class="sl-img" data-zoom="img/idiomas/pagina-de.webp" aria-label="Ampliar o mapa de alemão"><img src="img/idiomas/pagina-de-p.webp" alt="Mapa mental de alemão, nível A1: saudações" width="800" height="600" loading="lazy" decoding="async"><span>🔍 Toque para ampliar</span></button>
+        <div class="sl-corpo">
+          <p class="sl-tit"><b>A1</b> Saudações</p>
+          <p>Para trabalhar ou estudar na Alemanha, na Áustria ou na Suíça, com a pronúncia escrita do jeito que se lê.</p>
+          <ul class="sl-partes"><li>O que é</li><li>Vocabulário</li><li>Exemplos</li><li>Cuidado!</li><li>Dica</li><li>Mini exercício</li></ul>
+        </div>
+      </article>
+    </div>
+    <div class="nav-sl"><button type="button" id="sl-ant" aria-label="Mapa anterior">‹</button><div class="pontos" id="pontos" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div><button type="button" id="sl-prox" aria-label="Próximo mapa">›</button></div>
+  </section>
+
+  <section class="gar">
+    <p><b>7 dias para desistir.</b> Não gostou? Você manda uma mensagem e recebe o dinheiro de volta, sem explicação.</p>
+  </section>
+
+  <section>
+    <p class="rot">Dúvidas</p>
+    <h2>Perguntas rápidas</h2>
+    <div class="faq">
+      <details><summary>Como eu recebo?</summary><p>Logo depois do pagamento chega um e-mail com um PDF. Dentro dele tem um botão para cada parte do material: mapas, exercícios, áudios e vídeos.</p></details>
+      <details><summary>É mensalidade?</summary><p>Não. Você paga uma vez e o material é seu para sempre.</p></details>
+      <details><summary>Serve para quem nunca estudou o idioma?</summary><p>Serve. Os mapas começam no A1, do zero, e vão até o C2.</p></details>
+      <details><summary>Posso levar um agora e outro depois?</summary><p>Pode. Mas levando mais de um idioma junto sai mais barato do que comprar um de cada vez.</p></details>
+    </div>
+  </section>
+
+  <footer>
+    <a class="zap" id="zap" href="#" target="_blank" rel="noopener" data-cta="idiomas-whatsapp">Tirar dúvida no WhatsApp</a>
+    <p>Mental dos Idiomas · material de uso pessoal, proibida a revenda.</p>
+  </footer>
+</div>
+
+<div class="zoom" id="zoom" hidden><button type="button" class="zoom-x" id="zoom-x" aria-label="Fechar">✕ Fechar</button><p class="zoom-d">Arraste para ver o mapa inteiro</p><div class="zoom-a" id="zoom-a"><img id="zoom-img" alt=""></div></div>
+
+<script>
+/* ===== links dos checkouts (Wiapy) =====
+   Vazio = botão mostra "Em breve" e não leva a lugar nenhum. */
+var CHECKOUT = {
+  /* 1 idioma — R$ 47,90 */
+  es:   "https://pay.wiapy.com/6af903b95052a21e211f9804",
+  en:   "https://pay.wiapy.com/6af903b9f22d19f6755b8617",
+  it:   "https://pay.wiapy.com/6af903b955667c91c572c2e3",
+  de:   "https://pay.wiapy.com/6af9ef11a84994dd38c24784",
+  /* 2 idiomas — R$ 89,90 */
+  esen: "https://pay.wiapy.com/6af914af55667c91c5753b0d",
+  esit: "https://pay.wiapy.com/6af9150d55667c91c57545e7",
+  enit: "https://pay.wiapy.com/6af9150df22d19f6755dd6e3",
+  esde: "https://pay.wiapy.com/6af9ef1155667c91c5922acf", ende: "https://pay.wiapy.com/6af9ef1255667c91c5922ae1", itde: "https://pay.wiapy.com/6af9ef1255667c91c5922af0",
+  /* 3 idiomas — R$ 119,90 */
+  esenit: "https://pay.wiapy.com/6af903ba5052a21e211f986d",
+  esende: "https://pay.wiapy.com/6af9ef13a84994dd38c247d7", esitde: "https://pay.wiapy.com/6af9ef1355667c91c5922b08", enitde: "https://pay.wiapy.com/6af9ef145052a21e213fb899",
+  /* 4 idiomas — R$ 149,90 */
+  esenitde: "https://pay.wiapy.com/6af9ef14a84994dd38c24813"
+};
+var WHATSAPP = "5521993062286";
+(function () {
+  var q = location.search.replace(/^\?/, "");
+  var liga = function (a) {
+    var u = CHECKOUT[a.getAttribute("data-ck")];
+    if (!u) { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.textContent = "Em breve"; return; }
+    a.removeAttribute("aria-disabled");
+    a.href = q ? u + (u.indexOf("?") < 0 ? "?" : "&") + q : u;
+  };
+  document.querySelectorAll("[data-ck]").forEach(liga);
+
+  /* montador: quantos idiomas + quais */
+  var ORD = ["es", "en", "it", "de"];
+  var NOME = { es: "espanhol", en: "inglês", it: "italiano", de: "alemão" };
+  var MAPAS = { es: 350, en: 350, it: 300, de: 300 };
+  var P = { 1: ["47,90", "92,71", "", ""], 2: ["89,90", "185,42", "R$ 44,95 por idioma", "R$ 5,90 a menos que comprar separado"],
+            3: ["119,90", "278,13", "R$ 39,97 por idioma", "R$ 23,80 a menos que comprar separado"],
+            4: ["149,90", "370,84", "só R$ 37,48 por idioma", "R$ 41,70 a menos que comprar separado"] };
+  var sel = ORD.slice();
+  var $ = function (id) { return document.getElementById(id); };
+  var btn = $("btn-monte"), qtd = document.querySelectorAll(".qtd button"), lgs = document.querySelectorAll(".lg");
+  var mil = function (n) { return String(n).replace(/\B(?=(\d{3})+$)/g, "."); };
+  function desenha() {
+    var n = sel.length, k = ORD.filter(function (l) { return sel.indexOf(l) >= 0; });
+    qtd.forEach(function (b) { b.setAttribute("aria-checked", String(+b.getAttribute("data-n") === n)); });
+    lgs.forEach(function (b) { b.setAttribute("aria-pressed", String(sel.indexOf(b.getAttribute("data-l")) >= 0)); });
+    $("passo").textContent = n === 4 ? "Os 4 já estão marcados. Toque numa bandeira para tirar:" : (n === 1 ? "Qual idioma? Toque na bandeira:" : "Quais " + n + " idiomas? Toque para trocar:");
+    var m = k.reduce(function (t, l) { return t + MAPAS[l]; }, 0);
+    $("itens").innerHTML = "<b>" + mil(m) + " mapas</b> · " + mil(300 * n) + " exercícios · " + 24 * n + " áudios · " + 24 * n + " vídeos";
+    $("m-de").textContent = "De R$ " + P[n][1];
+    $("m-pr").textContent = "R$ " + P[n][0];
+    $("m-por").textContent = P[n][2];
+    $("m-eco").textContent = P[n][3];
+    var key = k.join("");
+    btn.setAttribute("data-ck", key); btn.setAttribute("data-cta", "idiomas-" + key);
+    btn.textContent = n === 4 ? "Quero os 4 idiomas" : "Quero " + k.map(function (l) { return NOME[l]; }).join(" + ");
+    liga(btn);
+  }
+  qtd.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var n = +b.getAttribute("data-n");
+      while (sel.length > n) sel.pop();
+      ORD.forEach(function (l) { if (sel.length < n && sel.indexOf(l) < 0) sel.push(l); });
+      desenha();
+    });
+  });
+  /* tocar numa bandeira nova TROCA (mantém a quantidade escolhida) e sugere levar os dois */
+  var troca = $("troca"), MAIS = { 1: "42,00", 2: "30,00", 3: "30,00" };
+  function some() { troca.hidden = true; troca.innerHTML = ""; }
+  lgs.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var l = b.getAttribute("data-l"), i = sel.indexOf(l);
+      some();
+      if (i >= 0) { if (sel.length > 1) sel.splice(i, 1); desenha(); return; }
+      var n = sel.length, saiu = sel.shift();
+      sel.push(l); desenha();
+      troca.innerHTML = "Trocou <b>" + NOME[saiu] + "</b> por <b>" + NOME[l] + "</b>." +
+        '<button type="button">Quero os dois: + R$ ' + MAIS[n] + " (" + (n + 1) + " idiomas)</button>";
+      troca.hidden = false;
+      troca.querySelector("button").addEventListener("click", function () { sel.unshift(saiu); some(); desenha(); });
+    });
+  });
+  qtd.forEach(function (b) { b.addEventListener("click", some); });
+  desenha();
+
+  var zap = function (msg) { return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg); };
+  $("zap").href = zap("Olá! Vim pela página de outros idiomas e queria tirar uma dúvida.");
+  /* bolinhas do slider de amostra */
+  var tr = $("trilho"), pts = document.querySelectorAll("#pontos i");
+  tr.addEventListener("scroll", function () {
+    var c = tr.children, m = tr.scrollLeft + tr.clientWidth / 2, k = 0, d = 1e9;
+    for (var i = 0; i < c.length; i++) { var x = Math.abs(c[i].offsetLeft + c[i].offsetWidth / 2 - m); if (x < d) { d = x; k = i; } }
+    pts.forEach(function (p, i) { p.classList.toggle("on", i === k); });
+  }, { passive: true });
+  var anda = function (d) { tr.scrollBy({ left: d * tr.children[0].offsetWidth, behavior: "smooth" }); };
+  $("sl-ant").addEventListener("click", function () { anda(-1); });
+  $("sl-prox").addEventListener("click", function () { anda(1); });
+  var zm = $("zoom"), za = $("zoom-a"), zi = $("zoom-img");
+  document.querySelectorAll("[data-zoom]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      zi.onload = function () { za.scrollLeft = 0; za.scrollTop = 0; };
+      zi.src = b.getAttribute("data-zoom"); zi.alt = b.querySelector("img").alt;
+      zm.hidden = false; document.body.style.overflow = "hidden";
+    });
+  });
+  var fecha = function () { zm.hidden = true; document.body.style.overflow = ""; };
+  $("zoom-x").addEventListener("click", fecha);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") fecha(); });
+})();
+</script>
+</body>
+</html>
